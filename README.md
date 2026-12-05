@@ -17,3 +17,10 @@ Edit `data/koleksi.json` di GitHub (ikon pensil), lalu Commit. Satu item contohn
 - subtes (khusus materi): `TWK`, `TIU`, `TKP`, atau `Umum`
 - dibuat: angka urutan tampil (kecil = lebih atas)
 - id harus unik
+
+## Isi topik di Latihan
+Item latihan boleh diberi field `topik` supaya masuk ke kartu topiknya. Contoh:
+
+    {"id":"twk-nas-1","kategori":"latihan","topik":"twk-nasionalisme","grup":"Soal","judul":"Latihan Nasionalisme 1","url":"https://contoh.id","dibuat":300}
+
+Kode topik: twk-nasionalisme, twk-integritas, twk-bela-negara, twk-empat-konsensus, twk-bahasa-indonesia, tiu-verbal, tiu-numerik, tiu-figural, tkp-pelayanan-publik, tkp-jejaring-kerja, tkp-sosial-budaya, tkp-tik, tkp-profesionalisme, tkp-anti-radikalisme.

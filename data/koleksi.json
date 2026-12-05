@@ -31,7 +31,7 @@
  {
   "catatan": "",
   "dibuat": 1,
-  "grup": "Cheatsheet",
+  "grup": "Materi SKD",
   "judul": "Cheatsheet SKD.pdf",
   "kategori": "materi",
   "subtes": "Umum",
@@ -49,10 +49,10 @@
   "id": "cpnsku2026"
  },
  {
-  "catatan": "Pindahkan ke kelompok yang pas setelah kamu cek isinya.",
+  "catatan": "Kumpulan PDF pengumuman hasil SKD resmi dari tiap kementerian dan instansi (mis. KKP, Kemenkes, KLHK, BPS), untuk melihat nilai ambang batas dan sebaran nilai tahun 2024. Bukan acuan nilai 2026.",
   "dibuat": 62,
-  "grup": "Belum dikelompokkan",
-  "judul": "Folder Drive (belum kucek isinya)",
+  "grup": "Resmi",
+  "judul": "Referensi nilai SKD 2024 per kementerian (Drive)",
   "kategori": "info",
   "subtes": "Umum",
   "url": "https://drive.google.com/drive/mobile/folders/1TvkFpkIfFfgi2tkj_JLBCOUtk7XlZ2zo",
@@ -81,7 +81,7 @@
  {
   "catatan": "Nama file dari Drive; isinya belum dibuka. Tahun 2024, mungkin sudah tidak sesuai aturan 2026.",
   "dibuat": 65,
-  "grup": "SKB",
+  "grup": "Materi SKB",
   "judul": "LAMP 2. Materi Pokok SKB dengan CAT Pengadaan CPNS TA 2024 (PDF)",
   "kategori": "materi",
   "subtes": "Umum",
@@ -91,7 +91,7 @@
  {
   "catatan": "",
   "dibuat": 50,
-  "grup": "Ebook materi dan latihan soal",
+  "grup": "Ebook dan latsol",
   "judul": "Folder ebook dan latsol 1",
   "kategori": "materi",
   "subtes": "Umum",
@@ -101,7 +101,7 @@
  {
   "catatan": "",
   "dibuat": 51,
-  "grup": "Ebook materi dan latihan soal",
+  "grup": "Ebook dan latsol",
   "judul": "Folder ebook dan latsol 2",
   "kategori": "materi",
   "subtes": "Umum",
@@ -111,7 +111,7 @@
  {
   "catatan": "",
   "dibuat": 52,
-  "grup": "Ebook materi dan latihan soal",
+  "grup": "Ebook dan latsol",
   "judul": "Folder ebook dan latsol 3",
   "kategori": "materi",
   "subtes": "Umum",
@@ -2221,7 +2221,7 @@
  {
   "catatan": "PDF sumber kartu Perubahan Materi dan Pendalaman TIU.",
   "dibuat": 60,
-  "grup": "Catatan perubahan 2026",
+  "grup": "Materi SKD",
   "judul": "Catatan Perubahan Materi SKD CPNS 2026 (PDF)",
   "kategori": "materi",
   "subtes": "Umum",
@@ -2261,7 +2261,7 @@
  {
   "catatan": "",
   "dibuat": 40,
-  "grup": "Rangkuman SKB",
+  "grup": "Materi SKB",
   "judul": "Rangkuman SKB (spreadsheet)",
   "kategori": "materi",
   "subtes": "Umum",

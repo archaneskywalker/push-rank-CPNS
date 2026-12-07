@@ -2336,5 +2336,15 @@
   "subtes": "Umum",
   "url": "https://yudhapratama14.github.io/CPNS/",
   "id": "tryout-yudha"
+ },
+ {
+  "id": "tryout-bkn-resmi",
+  "kategori": "latihan",
+  "subtes": "Umum",
+  "grup": "Try out resmi",
+  "judul": "Simulasi CAT BKN",
+  "url": "https://cat.bkn.go.id/simulasi/auth/login",
+  "catatan": "Simulasi CAT resmi dari BKN. Harus login atau daftar simulasi dulu, ada captcha saat masuk.",
+  "dibuat": 66
  }
 ]

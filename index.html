@@ -226,11 +226,13 @@ details.grp.g-resmi{background:color-mix(in srgb,var(--k-info) 38%,var(--surface
 details.grp.g-non-resmi{border-style:dashed}
 details.grp.g-materi-skd{background:color-mix(in srgb,var(--k-materi) 38%,var(--surface))}
 details.grp.g-materi-skb{background:color-mix(in srgb,var(--k-latihan) 30%,var(--surface))}
-details.grp.g-ebook-dan-latsol{border-style:dashed}
+details.grp.g-ebook-dan-latsol,details.grp.g-try-out-gratis{border-style:dashed}
+details.grp.g-try-out-resmi{background:color-mix(in srgb,var(--k-info) 38%,var(--surface))}
 details.grp[class*="g-"] .tile{background:var(--surface)}
 .qgrp{margin-top:16px;padding:8px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--surface)}
 .qgrp.g-resmi{background:color-mix(in srgb,var(--k-info) 38%,var(--surface))}
-.qgrp.g-non-resmi,.qgrp.g-ebook-dan-latsol{border-style:dashed}
+.qgrp.g-non-resmi,.qgrp.g-ebook-dan-latsol,.qgrp.g-try-out-gratis{border-style:dashed}
+.qgrp.g-try-out-resmi{background:color-mix(in srgb,var(--k-info) 38%,var(--surface))}
 .qgrp.g-materi-skd{background:color-mix(in srgb,var(--k-materi) 38%,var(--surface))}
 .qgrp.g-materi-skb{background:color-mix(in srgb,var(--k-latihan) 30%,var(--surface))}
 .qgrp+.qtiles{margin-top:10px}
@@ -242,7 +244,7 @@ details.grp[class*="g-"] .tile{background:var(--surface)}
 .thead .dot{width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid var(--ink)}
 .thead b{font:900 1.5rem var(--head);letter-spacing:-.03em}
 .st-twk{--c:#2fa3a0}.st-tiu{--c:#f2a03d}.st-tkp{--c:#9a7bd6}
-.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:12px}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:12px}
 details.topic{background:var(--surface);border:2px solid var(--ink);border-radius:12px;box-shadow:var(--sh-s);min-width:0}
 details.topic[open]{grid-column:1/-1}
 details.topic>summary{display:flex;align-items:center;gap:12px;padding:12px;font-weight:700;list-style:none;color:var(--fg)}
@@ -252,11 +254,21 @@ details.topic[open]>summary::after{content:"▾"}
 details.topic:not([open]):hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
 .ticon{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:10px;background:color-mix(in srgb,var(--c) 24%,var(--surface));color:color-mix(in srgb,var(--c) 70%,var(--fg))}
 .ticon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tname{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.25}
+.ttext{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.tname{overflow-wrap:break-word;word-break:normal;line-height:1.25}
 .tc{font:600 .66rem var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1.5px solid var(--line);border-radius:999px;padding:1px 8px;white-space:nowrap}
 .tc.has{background:var(--accent);color:var(--on-accent);border-color:var(--ink)}
 .tbody{padding:0 14px 14px}
 .tcode{font-family:var(--mono);margin-bottom:0}
+
+/* Tab di HP: satu baris, tidak patah */
+nav a{white-space:nowrap;min-width:0}
+.cnt{white-space:nowrap;flex:none}
+@media (max-width:999px){
+  nav{gap:6px}
+  nav a{flex:1 1 auto;padding:10px 8px;gap:5px;font-size:.92rem}
+  .cnt{padding:0 6px;font-size:.68rem}
+}
 @media (prefers-reduced-motion:reduce){button,.tile,nav a{transition:none}}
 </style>
 
@@ -533,7 +545,7 @@ const TOPIK=[
       const id=g.k+"-"+slug, d=el("details",null,"topic"), sm=el("summary"), ib=el("span",null,"ticon");
       ib.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[ic]+'</svg>';
       const tc=el("span","","tc"); tc.dataset.tc=id;
-      sm.append(ib, el("span",nama,"tname"), tc);
+      const tx=el("span",null,"ttext"); tx.append(el("span",nama,"tname"),tc); sm.append(ib,tx);
       const body=el("div",null,"tbody"), box=el("div"); box.dataset.list="latihan"; box.dataset.topik=id;
       body.append(box, el("p","Kode topik: "+id,"small muted tcode"));
       d.append(sm,body); grid.append(d);
@@ -634,8 +646,8 @@ function lembarBody(i){
   return out;
 }
 const KAT={info:"Informasi",materi:"Materi",latihan:"Latihan"};
-const GORDER=["Resmi","Non-resmi","Materi SKD","Materi SKB","Ebook dan latsol","Try out gratis"];
-const GDESC={"Resmi":"Dari instansi pemerintah","Non-resmi":"Dari komunitas atau pihak lain. Cek ulang ke sumber resmi","Materi SKD":"Cheatsheet dan catatan perubahan materi","Materi SKB":"Rangkuman dan lampiran untuk SKB","Ebook dan latsol":"Folder Drive berisi ebook dan latihan soal"};
+const GORDER=["Resmi","Non-resmi","Materi SKD","Materi SKB","Ebook dan latsol","Try out resmi","Try out gratis"];
+const GDESC={"Resmi":"Dari instansi pemerintah","Non-resmi":"Dari komunitas atau pihak lain. Cek ulang ke sumber resmi","Materi SKD":"Cheatsheet dan catatan perubahan materi","Materi SKB":"Rangkuman dan lampiran untuk SKB","Ebook dan latsol":"Folder Drive berisi ebook dan latihan soal","Try out resmi":"Simulasi resmi dari BKN","Try out gratis":"Situs try out gratis dari komunitas atau pihak lain"};
 const gslug=g=>"g-"+g.toLowerCase().replace(/[^a-z]+/g,"-");
 const gidx=g=>{ const k=GORDER.indexOf(g); return k<0?99:k; };
 function gHead(g,n){ const w=el("div"); w.append(el("span",g+(n!=null?" ("+n+")":""),"gt")); if(GDESC[g]) w.append(el("span",GDESC[g],"gd")); return w; }
@@ -663,7 +675,7 @@ function render(){
         if(GDESC[g]){ const lb=el("div",null,"qgrp "+gslug(g)); lb.append(gHead(g,rows.filter(r=>(r.grup||"")===g).length)); sec.append(lb); }
         sec.append(byG[g]);
       }
-      const li=el("li",null,"tile qtile"); li.append(...tileBody(i,k==="latihan"?(i.grup||""):"")); byG[g].append(li);
+      const li=el("li",null,"tile qtile"); li.append(...tileBody(i,GDESC[i.grup||""]?"":(i.grup||""))); byG[g].append(li);
     });
     q.append(sec);
   });
